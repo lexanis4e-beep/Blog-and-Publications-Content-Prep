@@ -1,0 +1,62 @@
+.custom-checkbox {
+  padding: 0;
+  $root: &;
+
+  &__field {
+    &:checked {
+      +#{$root}__label {
+        color: $color-blue;
+        border: 1px solid $color-blue;
+      }
+    }
+  }
+
+  &__label {
+    display: flex;
+    cursor: pointer;
+    color: $color-dim-gray;
+    background-color: unset;
+    position: relative;
+    border-radius: 4px;
+    border: 1px solid $color-dim-gray;
+    transition: color $transition-300, 
+    border $transition-300;
+
+
+    &:hover,
+    &:focus-visible {
+      color: $color-white-smoke;
+    }
+  }
+
+  &__text {
+    padding: 8px;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 14px;
+
+    position: relative;
+
+
+    &::before {
+      content: "";
+      position: absolute;
+      background-color: $color-dim-gray;
+      height: 100%;
+      width: 100%;
+      left: 0;
+      bottom: 0;
+      right: 0;
+      top: 0;
+      opacity: 0;
+      z-index: -1;
+      transition: opacity $transition-300;
+    }
+
+    &:hover::before,
+    &:focus-visible::before {
+      opacity: 1;
+    }
+
+  }
+}
